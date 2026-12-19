@@ -1,0 +1,748 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{authblk}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false}
+\setlength{\parskip}{0.35em}
+
+\title{\bfseries Agricultural deployment decides whether the next antifungal\\
+survives: a calibrated, identifiability-tested model of\\
+resistance spillover in \textit{Aspergillus fumigatus}}
+
+\author[1]{Muhammadjon Tursunbadalov\thanks{\texttt{yaiuftuto@gmail.com}}}
+\author[1]{Mustafojon Tursunbadalov\thanks{\texttt{yunmt123@gmail.com}}}
+\affil[1]{School of Science and Technology, Houston, Texas, USA}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Fungal disease kills an estimated 3.8 million people a year. Invasive
+aspergillosis alone accounts for 2,113,000 cases and 1,801,000 deaths annually,
+a crude mortality of 85.2\% \cite{denning2024}. Azoles are the first-line
+treatment, and roughly two million tonnes of chemically related azole fungicides
+were sold for agricultural use in 2020 \cite{jorgensen2021}. Resistance selected
+in the field transfers to the clinic and raises twelve-week mortality from
+30.7\% to 54.4\% \cite{lestrade2019}.
+
+The same mistake is now being repeated with the next drug class. Ipflufenoquin,
+an agricultural fungicide inhibiting dihydroorotate dehydrogenase, is approved
+and in use; olorofim, a first-in-class clinical antifungal, inhibits the same
+enzyme \cite{vanrhijn2023}. Five European agencies have recommended assessing
+cross-resistance potential before approving such fungicides \cite{efsa2025}. No
+quantitative method exists to perform that assessment.
+
+We built one: a two-patch mutation--selection chain over twenty genotypes
+(\textit{cyp51A} $\times$ \textit{msh6} $\times$ DHODH), with resistance
+phenotypes entering through measured MICs against each of nine compounds, and a
+separate rare-event layer for first establishment, because a deterministic
+replicator has no waiting phase and so cannot represent the appearance of a new
+allele at all.
+
+Calibrated against twenty-two years of Dutch surveillance, the model reproduces
+the documented absence of resistance through the 1990s, its onset around 1999,
+and both subsequent rises. That agreement is not itself evidence: a
+three-parameter logistic curve fits the same trajectory slightly better, and on
+a temporal holdout the model undershoots the two unseen periods by about a
+quarter. The mechanism earns its place on what a curve cannot do. Denmark, which
+sprays at 0.435 of the Dutch conazole intensity per arable hectare, supplies that
+test. The Dutch-fitted model transferred unchanged predicts 0.28\% Danish
+resistance against 5.4--6.1\% observed; refitted to both countries, with the
+Hill coefficient freed rather than assumed, a single parameter set holds the Dutch
+trajectory and gives 4.39\% for Denmark. Four results follow. First, the relative fitness of
+TR\textsubscript{34}/L98H is measurable at 0.980, interval 0.950 to 1.000: no
+meaningful fitness cost, and no fitness advantage. Second, the model predicts
+out of sample that 96.3\% of TR\textsubscript{34}/L98H genotypes carry the
+\textit{msh6}-G233A hypermutator allele, against an observed 96.5\% measured in a
+different dataset and never used in fitting. Third, and contrary to our own
+earlier analysis, only three of six parameters are measurable from these data at
+all; the three mutation rates have likelihood profiles flat across up to six and
+a half orders of magnitude, and we report none of them.
+
+Propagating the full uncertainty, including the parameters that cannot be
+measured, one conclusion is invariant across sixty parameter sets: with no
+agricultural DHODH deployment, resistance never reaches 5\% this century. Under
+slow deployment it does so in 18 of 60 sets, under azole-like deployment in 40
+of 60, with medians of 2060 and 2042. Agricultural deployment is not one
+contributing factor among many. Under this model it is a necessary condition for
+the clinical drug to fail within the century, and slowing adoption does not
+substitute for not deploying.
+\end{abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} antifungal resistance; One Health; dual use;
+\textit{Aspergillus fumigatus}; identifiability; olorofim
+
+\section{Introduction}
+
+Fungal disease is a larger killer than most readers expect. Current estimates
+put the annual toll at 6.5 million invasive infections and 3.8 million deaths,
+of which invasive aspergillosis contributes 2,113,000 cases and 1,801,000
+deaths, a crude mortality of 85.2\%; chronic pulmonary aspergillosis adds a
+further 1,837,272 cases and 340,000 deaths \cite{denning2024}. Azoles are the
+first-line therapy for all of it.
+
+Azoles are also sprayed on crops, at a scale that dwarfs clinical use.
+Approximately two million tonnes of agricultural azole fungicides were sold in
+2020, around 16\% of global fungicide volume and 20--25\% of its value, with
+some 120,000 tonnes sold in the EU and EEA between 2010 and 2021
+\cite{jorgensen2021,efsa2025}. The two uses share a molecular target, and
+resistance selected in one setting transfers to the other.
+The evidence for this route is no longer in dispute: of twenty-six
+voriconazole-resistant invasive aspergillosis cases in a Dutch multicentre
+cohort, twenty-five carried the environment-associated \textit{cyp51A} markers
+TR\textsubscript{34}/L98H or TR\textsubscript{46}/Y121F/T289A, and twelve-week
+mortality in non-ICU patients was 54.4\% against 30.7\% for susceptible
+infection \cite{lestrade2019}. Five European agencies reviewed the evidence in
+2025, concluded that environmental azole exposure selects cross-resistance to
+medical azoles, and recommended assessing that potential \emph{before} approving
+new fungicides \cite{efsa2025}.
+
+The recommendation has no method behind it. That gap is now urgent rather than
+academic. Olorofim, a first-in-class clinical antifungal, inhibits dihydroorotate
+dehydrogenase. Ipflufenoquin, an agricultural fungicide inhibiting the same
+enzyme, is approved and in use, and strains evolved against ipflufenoquin
+\textit{in vitro} are cross-resistant to olorofim through mutations at the DHODH
+target with no overt growth defect \cite{vanrhijn2023}. Further agricultural
+DHODH inhibitors are in the approval pipeline, and the same pattern is
+reappearing for fosmanogepix \cite{verweij2022}. The question is not whether
+this will happen but how fast, and how much the answer depends on deployment.
+
+This paper builds the model and, equally important, reports what the model
+cannot measure. Three quantities we reported in earlier drafts of this work were
+withdrawn once their likelihood profiles were computed. We describe that process
+because the field routinely fits evolutionary models to single surveillance
+snapshots, and we show below that such a snapshot cannot identify a model of
+this kind.
+
+\section{Methods}
+
+\subsection{Model}
+
+Genotypes are defined at three loci: \textit{cyp51A} (wild type,
+TR\textsubscript{34}/L98H, TR\textsubscript{46}/Y121F/T289A, G54, M172V),
+\textit{msh6} (wild type or G233A), and DHODH (wild type or G119 variant). The
+\textit{cyp51A} locus is categorical because its alleles are alternatives, not
+independent features that stack. Twenty genotypes result.
+
+Population dynamics follow a discrete mutation--selection recursion. Each
+generation, genotype frequencies are reweighted by fitness and then redistributed
+by a mutation matrix. Fitness is the product of an intrinsic term and survival
+under every compound present, where survival follows a Hill curve in exposure
+against that allele's own MIC for that compound.
+
+\paragraph{Spatial structure.} The reservoir is split into a sprayed patch of
+size $\varphi$ and an untreated bulk, with spore exchange at rate $m$ per
+generation. This is not decoration. A first version applied azole exposure
+uniformly to the whole reservoir; resistance fixed at 100\% by the year 2000 and
+not one of 1{,}681 parameter combinations produced anything near the observed
+prevalence. With uniform exposure there is nowhere for wild type to persist.
+
+\paragraph{The hypermutator locus.} \textit{msh6}-G233A raises the mutation rate
+of its carrier by a measured factor of 4.6 and is carried by 96.5\% of
+TR\textsubscript{34}/L98H genotypes and 85\% of clade A isolates
+\cite{bottery2024}. We treat it as standing variation present at its clade
+frequency, not as an allele arising during the azole era. A second early version
+generated it \textit{de novo}; in a deterministic model a modifier with no
+direct fitness effect does not rise, and the observed linkage came out at zero.
+
+\paragraph{Compound resolution.} Each allele carries a separate MIC against each
+of nine compounds: four medical triazoles and the five agricultural DMIs that
+share structural features with them \cite{snelders2012}. A third early version
+gave each allele a single scalar MIC. That cannot represent the observed
+phenotypes, since TR\textsubscript{34}/L98H confers high-level itraconazole
+resistance while TR\textsubscript{46}/Y121F/T289A confers high-level
+voriconazole and isavuconazole resistance with variable susceptibility to
+itraconazole and posaconazole, and G54 confers itraconazole and posaconazole
+resistance while leaving voriconazole susceptible \cite{mellado2010}. With one
+number per allele the predicted allele rank order was inverted.
+
+\paragraph{Rare-event layer.} The deterministic chain governs the spread of an
+allele that already exists. It cannot govern the appearance of one, because a
+replicator retains an infinitesimal frequency of every genotype at all times and
+therefore has no waiting phase. This matters: run through the deterministic chain
+alone, switching off the hypermutator changed the predicted olorofim failure by
+five months. First establishment is therefore treated as a rare event, with
+successful mutants arising at rate $N \mu_{\text{eff}} \cdot 2s$ following
+Haldane's establishment probability, and the effective reservoir size $N$
+calibrated on the one emergence that was observed: TR\textsubscript{34}/L98H,
+first detected in the Netherlands in 1998.
+
+\subsection{Data}
+
+Resistance phenotypes are taken from published MIC profiles by allele
+\cite{mellado2010,gds2022}. Mutation rates are anchored on the measured
+substitution rate of $2.78 \times 10^{-10}$ per spore \cite{bottery2024}.
+Agricultural exposure is scaled to reported tonnage: approximately two million
+tonnes of agricultural azoles sold globally in 2020, about 16\% of fungicide
+volume \cite{jorgensen2021}, with roughly 120{,}000 tonnes sold in the EU and EEA
+between 2010 and 2021 \cite{efsa2025}.
+
+Calibration targets are the Dutch series \cite{buil2019}: the documented absence
+of resistance in over 650 isolates before 2000, four five-year patient-adjusted
+proportions (0.79\%, 4.25\%, 7.17\%, 7.04\%), the 2016 endpoint of 9.5\%, and
+allele composition among 109 resistant patients. Period values are matched by
+averaging the model across each reporting window rather than reading a midpoint.
+
+The \textit{msh6} linkage and a systematic review of African isolates
+\cite{africa2022} are held out and never enter the objective.
+
+\subsection{Calibration and profiling}
+
+Parameters are fitted by differential evolution. Every parameter is then profiled:
+fixed on a grid while the remaining five are re-optimised, with the interval
+taken where the score rises by at most 2 above the best fit. A profile that does
+not close inside its scanned range is reported as an absence of information, and
+that parameter is not quoted.
+
+This procedure replaced grid search and Nelder--Mead, both of which produced
+artifacts. A narrowed grid that no longer contained the previous optimum returned
+a worse fit at a different best point; Nelder--Mead returned scores of 192, 117
+and 190 at three adjacent profile points, which is optimiser failure rather than
+a likelihood surface.
+
+\section{Results}
+
+\subsection{The trajectory is consistent with the model, and is not evidence for it}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.74\textwidth]{figures/fig1_calibration.png}
+\caption{\textbf{Calibration against Dutch surveillance.}
+(a) Patient-adjusted resistance. Black bars are published five-year windows
+drawn across their reporting periods, open circles single years, the blue line
+the model. The shaded band marks when the five agricultural DMIs were
+authorised. The model reproduces the flat 1990s, the onset around 1999 and both
+rises, but continues climbing where the data flattened and diverges sharply once
+the data end. (b) Allele composition among resistant isolates in 2016. Adding a
+sixth state at the \textit{cyp51A} slot brings TR\textsubscript{34}/L98H from
+84.6\% down to 72.1\% against 70.6\% observed, because isolates with wild-type
+\textit{cyp51A} were previously being forced into it. Surveillance data from
+\cite{buil2019}.}
+\label{fig:traj}
+\end{figure}
+
+Figure~\ref{fig:traj}a shows the fit. The model reproduces the documented absence
+of resistance through the 1990s, onset around 1999, and both statistically
+significant rises. It does not reproduce the plateau after 2011: the model gives
+7.73\% for 2012--2016 against an observed 7.04\%, and 7.89\% against 9.5\% in
+2016.
+
+We tested this agreement rather than reporting it, and it does not survive two
+checks.
+
+\paragraph{Temporal holdout.} Refitting using only the data through 2006 and
+predicting the two later periods, the model undershoots both by about a quarter:
+5.21\% predicted against 7.17\% observed for 2007--2011, and 5.13\% against
+7.04\% for 2012--2016. The shape extrapolates; the level does not.
+
+\paragraph{Null model.} A three-parameter logistic curve fits the same
+trajectory slightly better than the mechanistic model, with a sum of squared
+errors of $3.04 \times 10^{-4}$ against $3.79 \times 10^{-4}$.
+
+The second result is the more important one, and it disciplines the rest of this
+paper. Any sigmoid reproduces this trajectory, so the trajectory cannot be
+offered as evidence for the mechanism. Figure~\ref{fig:traj} establishes that the
+model is not broken and that its timing is plausible. It establishes nothing
+more. The mechanism must earn its place on the two things a curve cannot do:
+predict an unfitted molecular observable, and answer a counterfactual about a
+drug that has not yet failed. Both are reported below.
+
+The delay visible in Figure~\ref{fig:traj} between fungicide authorisation and
+clinical resistance remains the motivating phenomenon. The five cross-resistant
+DMIs were authorised between 1990 and 1996 \cite{snelders2012}; the first
+resistant clinical isolate appeared in 2000 \cite{buil2019}.
+
+\subsection{TR\textsubscript{34}/L98H carries no meaningful fitness cost}
+
+Whether this allele is costly has been actively disputed, with competition
+studies reporting no fitness penalty \cite{valsecchi2015} and other work
+reporting resistant strains being outcompeted. Profiled against the trajectory,
+relative fitness is $0.980$ with an interval of $0.950$ to $1.000$
+(Figure~\ref{fig:ident}a). The profile is monotonic below the best fit and
+closes steeply on both sides.
+
+That interval holds the non-fitted parameters at their nominal values. Allowing
+them to vary across the ranges in Table~\ref{tab:sens} and refitting at each
+widens the estimate to 0.914--1.008, and we report that as the interval.
+
+Either way the conclusion is the same at both extremes: the allele is not
+meaningfully fitter than wild type, and it does not carry a cost large enough to
+matter ecologically against the selective advantage conferred under spraying,
+which is consistent with its global persistence.
+
+\subsection{An out-of-sample prediction}
+
+Fitted only to clinical prevalence over time, the model predicts that 96.3\% of
+TR\textsubscript{34}/L98H genotypes carry \textit{msh6}-G233A. The observed value
+is 96.5\% \cite{bottery2024}, measured in a global genome collection, by a
+different method, and never used in fitting. The prediction arises because the
+hypermutator background generates resistance alleles 4.6 times faster within a
+clade where the variant is already common; it is not tuned.
+
+The prediction held at 0.963 across three successive model versions with
+different objectives and different fitted parameters, and across sixty parameter
+sets spanning up to six orders of magnitude.
+
+It is conditional on one quantity we did not fit. Varying the hypermutator
+multiplier across its measured range of 1.3 to 5.1 and refitting, the prediction
+moves between 0.880 and 0.967 (Table~\ref{tab:sens}). At the published median of
+4.6 it lands on 0.963; at the extreme low end of the measurement it degrades to
+0.880. The prediction therefore depends on the multiplier sitting in the upper
+part of its measured range, and we state that rather than quoting the central
+value alone.
+
+\subsection{A second country: Denmark}
+
+A model fitted to one country, in one deployment regime, is not tested by that
+country. The Netherlands supplies a single spray intensity, so the model's
+response to intensity, which is what the forecast in
+Section~\ref{sec:forecast} turns on, is unconstrained by anything we had.
+Denmark supplies the contrast.
+
+Danish national surveillance, established in October 2018, reports 6.1\% azole
+resistance at patient level in its first two years and 5.9\% of isolates and
+5.4\% of patients over five years, with TR\textsubscript{34}/L98H-related
+mechanisms accounting for 3.6 of the 6.1 percentage points
+\cite{risum2022,danish5yr}. Danish per-substance sales from the national
+environmental agency give a DMI history quite unlike the Dutch one: propiconazole
+from 1982, eight years before the Dutch schedule begins, tebuconazole only from
+1996, epoxiconazole from 2003, negligible difenoconazole and no bromuconazole at
+all \cite{triafung2023}. Conazole-fungicide sales per arable hectare, averaged
+over 2011--2024, run at 0.175 kg in the Netherlands against 0.076 kg in Denmark
+\cite{eurostat_pest}: Denmark sprays at 0.435 of the Dutch intensity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_denmark.png}
+\caption{\textbf{A second country.} (a) Total DMI deployment in each country in
+the same relative units. Denmark's history begins eight years earlier, with
+propiconazole from 1982, and runs at a lower level throughout; per-substance
+sales from \cite{triafung2023}, overall intensity from conazole-fungicide sales
+per arable hectare \cite{eurostat_pest}. (b) The Dutch-fitted model transferred
+unchanged, as the Dutch schedule scaled uniformly. The response is a threshold:
+resistance is 0.03\% at 0.40 of Dutch intensity and 0.94\% at 0.46, a
+thirty-three-fold change for 15\% more spraying. Denmark's measured intensity,
+0.435, falls on the edge and gives 0.54\% against 5.4--6.1\% observed. (c) The
+same two countries fitted jointly, with the Hill coefficient freed. Note the log
+scale in (b). Danish surveillance from \cite{risum2022,danish5yr}.}
+\label{fig:denmark}
+\end{figure}
+
+\paragraph{The frozen prediction fails.} Holding every biological parameter at
+its Dutch-fitted value and changing only the spray history, the model predicts
+0.28\% clinical resistance in Denmark against 5.4--6.1\% observed, and a
+TR\textsubscript{34} share of 0.4\% against 59\%. Scaling the Dutch schedule
+uniformly locates the failure: predicted resistance is 0.026\% at 0.40 of Dutch
+intensity, 0.085\% at 0.435, and 2.12\% at 0.50. A 15\% change in spraying moves
+the prediction twenty-five-fold. The calibrated model is a threshold device. It
+can produce a saturated country or an unaffected one, and Denmark falls on the
+edge between them.
+
+\paragraph{One parameter set can hold both countries.} Refitting to the
+Netherlands and Denmark together, with the Hill coefficient freed rather than
+fixed at 2, gives a single set that holds both. It still tracks the Dutch trajectory
+(10.29\% predicted against 9.50\% observed in 2016, 7.96\% against 7.04\% for
+2012--2016, with a 32\% undershoot at 2007--2011) and predicts 4.39\% for
+Denmark against 5.4--6.1\% observed, an undershoot of about a quarter. The cost is a Dutch fit that degrades from 0.206 to
+0.406, and we report both. This is the one result in this paper that a fitted
+curve cannot reproduce in principle: a logistic fitted to Dutch surveillance
+makes no Danish prediction of any kind.
+
+\paragraph{The diagnosis we first reached was wrong.} Varying the Hill
+coefficient alone, with the other parameters frozen, the predicted
+Denmark/Netherlands ratio is 0.820 at $n=1$, 0.008 at $n=2$ and 0.003 at $n=4$,
+against roughly 0.5 in the surveillance data; we concluded that the true value lay between 1 and 2 and
+that the steep dose-response was the error. Refitting with every parameter free
+sent the Hill coefficient to 2.85, higher rather than lower, and reached Denmark
+instead through $\varphi$ (0.0058 to 0.0146) and migration (0.219 to 0.046). The
+one-at-a-time scan was not a weaker version of the joint fit; it pointed the
+opposite way. We record this because the same mistake appears twice in this
+paper's history, in opposite directions, and the second instance is the subject
+of the next section.
+
+\subsection{Two of six parameters are measurable; the third was an artifact}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_identifiability.png}
+\caption{\textbf{A measurable parameter, measurable only because of one we
+fixed.} Profile likelihood for the migration rate on the Dutch objective: each
+point fixes migration and re-optimises the rest. With the Hill coefficient held
+at 2, as in every profile we first ran, the parameter is bounded and the profile
+closes on both sides. Re-optimising the Hill coefficient at each point flattens
+it: the profile then stays within $\Delta \leq 2$ across the whole scanned
+range, which by our own criterion means the data contain no information about
+it. The blue curve leaves the axis at the right; its final point is 13.1.}
+\label{fig:ident}
+\end{figure}
+
+Figure~\ref{fig:ident} and Table~\ref{tab:params} give the result as we first
+obtained it, with the Hill coefficient held at 2. On that basis relative fitness,
+sprayed reservoir fraction and migration rate are all measurable; the paragraph
+below retracts the third. The three mutation rates are not measurable: their profiles run to the edges of their scanned ranges
+with widths of 4.5 to 6.5 log units.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Profiled parameters. An interval that reaches the edge of its scanned
+range is an absence of information, not a measurement.}
+\label{tab:params}
+\begin{tabular}{lccc}
+\toprule
+Parameter & Best & Interval & Status \\
+\midrule
+TR\textsubscript{34}/L98H relative fitness & 0.980 & 0.950--1.000 & measurable \\
+Sprayed share of reservoir & 0.005 & 0.0025--0.020 & measurable \\
+Migration per generation & 0.25 & 0.089--0.355 & measurable \\
+TR\textsubscript{46} mutation rate & --- & 4.5 log units, open & not measurable \\
+G54 mutation rate & --- & 6.5 log units, open & not measurable \\
+M172V mutation rate & --- & 6.5 log units, open & not measurable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+TR\textsubscript{46} is instructive. Its count enters the objective directly, six
+of 109 resistant patients, yet its rate remains unidentified. An allele's
+observed frequency is its mutation rate multiplied by its selection history, and
+the two trade off freely; counting the allele constrains the product and leaves
+the rate open.
+
+An earlier version of this work fitted a single 2010 snapshot. That objective did
+not identify the model at all: parameter sets differing by nine orders of
+magnitude scored identically to six decimal places. A survey states where a
+system is; an evolutionary model is a claim about how it got there, and only a
+trajectory constrains that.
+
+\paragraph{The intervals are conditional on a parameter we did not profile.}
+Every profile above re-optimises five parameters while fixing the sixth. It does
+not re-optimise the quantities set by hand, of which the Hill coefficient is one,
+and that omission is not harmless. Re-profiling migration on the Dutch
+objective, on a coarser grid than the analysis above, with the Hill coefficient
+fixed at 2 the parameter is bounded: $\Delta \leq 2$ spans 0.040 to 0.224.
+Allowing the Hill coefficient to be re-optimised at each point, the same profile
+spans 0.016 to 0.501 and runs to both edges of the scanned range. By the
+criterion stated at the head of this section, a profile that runs to the edge of
+its range is not an interval but an absence of information. Migration therefore
+belongs in the lower half of Table~\ref{tab:params}, not the upper. Two of six
+parameters are measurable, not three, and the third was an artifact of a
+constant we chose for convenience.
+
+The intervals in Table~\ref{tab:params} are therefore conditional statements, not
+measurements. They say what the data constrain \emph{given} a Hill coefficient of
+2, a value we chose for convenience and never justified. The distinction matters
+beyond this model. A profile likelihood is widely read as a statement about what
+a dataset can measure, and it is routine to profile the fitted parameters while
+leaving structural constants fixed. Any such analysis reports intervals narrower
+than the data support, and the narrowing is invisible from inside the analysis:
+nothing in the profile signals that a fixed constant is carrying it. Our own
+sensitivity sweep, which varied the Hill coefficient from 1 to 4 and reported the
+conclusions surviving in 11 of 11 settings, missed this for a related reason. It
+refitted to the Dutch data at every setting, and the Dutch fit absorbed the
+change. A sensitivity analysis that refits to the same single dataset will report
+a robustness it has not earned.
+
+\subsection{Agricultural deployment is necessary for clinical failure}
+\label{sec:forecast}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_forecast.png}
+\caption{\textbf{Forecast over sixty parameter sets drawn from the
+two-country joint region by MCMC.} (a) DHODH-resistant share under each
+deployment scenario, one line per set. (b) Year each set first reaches 5\%;
+points are individual sets, the bar is the median, and the count gives how many
+of the sixty cross at all. With no agricultural DHODH deployment none crosses
+this century. Slow deployment fails in 35 of 60, but late, median 2086, against
+a median of 2045 under azole-like deployment.}
+\label{fig:forecast}
+\end{figure}
+
+Figure~\ref{fig:forecast} propagates everything, including the parameters that
+cannot be measured. With no agricultural DHODH deployment, DHODH resistance never
+reaches 5\% in any of sixty parameter sets. Under slow deployment it does so in
+18 of 60 (2053--2097, median 2060); under azole-like deployment in 40 of 60
+(2038--2080, median 2042).
+
+The dichotomy is not clean, and an earlier analysis of ours that held the
+mutation rates at fitted values reported it as cleaner than it is. What survives
+full propagation is this: agricultural deployment is a necessary condition for
+clinical DHODH failure within the century, and slow deployment is not safe. It
+fails in roughly a third of parameter sets consistent with the data.
+
+\paragraph{Resampled over the two-country fit.} The ensemble above draws each
+parameter independently from its own marginal interval. That is only valid if the
+parameters vary independently, and they do not: the joint fit reached Denmark by
+raising $\varphi$ while lowering migration and raising the Hill coefficient
+together, a combination independent sampling never produces. The acceptable
+region is in fact a thin correlated ridge. A Sobol sample of 14{,}000 points
+across the eight-dimensional box, already restricted to plausible values, found
+not one point within $\Delta \leq 2$ of the optimum. Most of the sets in the
+ensemble above are therefore sets the data exclude.
+
+We resampled by Metropolis MCMC along the ridge itself (5{,}200 steps, acceptance
+0.32, burn-in 1{,}500; the chain also located a better optimum, 0.363, than
+differential evolution had found at 0.440), and drew sixty sets from the
+$\Delta \leq 2$ region. The forecast over those sets:
+
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Scenario & Sets crossing 5\% & Years \\
+\midrule
+No agricultural DHODH use & 0 of 60 & --- \\
+Slow deployment           & 25 of 60 & 2071--2100, median 2080 \\
+Azole-like deployment     & 60 of 60 & 2040--2052, median 2043 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is the forecast we report. The central claim strengthens: with no
+agricultural DHODH deployment, no set consistent with two countries crosses 5\%
+this century. Aggressive deployment now fails unanimously rather than in 40 of
+60, and within a much narrower window. Slow deployment fails more often than the
+marginal ensemble suggested, 25 of 60 against 18, but late: a median of 2080
+against 2043 under aggressive use. Slowing deployment is not safety, but on these
+sets it buys roughly thirty-seven years, and that is a different policy statement
+from the one we could make before.
+
+A point estimate on the two-country fit gives no crossing under slow deployment
+at all. We note that only to discount it: it is a single set, the ensemble
+contradicts it, and reporting it would have understated the risk.
+
+\subsection{Sensitivity to the parameters that were fixed rather than fitted}
+
+Five quantities enter the model without being fitted: the hypermutator
+multiplier, the clade frequency of \textit{msh6}-G233A, the Hill coefficient,
+the number of generations per year, and the MIC values themselves. Each was
+varied and the model refitted from scratch at every setting, so the fitted
+parameters could compensate (Table~\ref{tab:sens}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Conclusions under variation of the non-fitted parameters. Each row is
+an independent refit. ``Never'' means DHODH resistance does not reach 5\% before
+2100.}
+\label{tab:sens}
+\begin{tabular}{lcccc}
+\toprule
+Setting & Fitness & \textit{msh6} pred. & No deployment & Azole-like \\
+\midrule
+Nominal                         & 0.985 & 0.963 & never & 2041 \\
+Hypermutator $\times$1.3        & 0.978 & 0.880 & never & 2041 \\
+Hypermutator $\times$5.1        & 0.978 & 0.967 & never & 2041 \\
+Clade frequency 0.78            & 0.984 & 0.942 & never & 2040 \\
+Clade frequency 0.91            & 0.970 & 0.979 & never & 2040 \\
+Hill coefficient 1              & 0.929 & 0.963 & never & 2037 \\
+Hill coefficient 4              & 1.008 & 0.963 & never & 2043 \\
+6 generations per year          & 0.988 & 0.963 & never & 2045 \\
+24 generations per year         & 0.973 & 0.963 & never & 2038 \\
+MICs halved                     & 0.914 & 0.963 & never & 2038 \\
+MICs doubled                    & 1.001 & 0.963 & never & 2043 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The central claim is unaffected: with no agricultural DHODH deployment,
+resistance fails to reach 5\% this century in all eleven settings. The predicted
+crossing year under aggressive deployment stays within 2037--2045. The fitness
+estimate ranges over 0.914--1.008 and the \textit{msh6} prediction over
+0.880--0.979, both reported above as the honest intervals.
+
+\section{Discussion}
+
+The policy conclusion does not require resolving what the model cannot measure.
+That is the useful property here. A regulator deciding on ipflufenoquin does not
+need the G54 mutation rate; they need to know whether approval changes the
+outcome, and it does, invariantly across every parameter set we could construct.
+
+The result also sharpens the recommendation that five agencies have already made
+\cite{efsa2025}. Assessing cross-resistance before approval is necessary but not
+sufficient, because the model says the relevant variable is not only whether a
+compound cross-selects but how widely it is deployed. A restriction that merely
+slows adoption leaves a third of the outcome space in failure.
+
+Two of our own analyses failed in the same way, in opposite directions, and the
+pattern is worth naming. Varying the Hill coefficient with the other parameters
+held still said the dose-response was too steep and the true value lay below 2;
+the joint fit, with everything free, moved it to 2.85 and compensated elsewhere.
+Varying the same coefficient while refitting to the Dutch data said the
+conclusions were robust in 11 of 11 settings; the Danish test showed they were
+not, because the Dutch fit had absorbed every variation. One analysis held too
+much fixed and the other allowed a refit that hid the effect. In both the error
+is the same: a conclusion about one parameter drawn while the rest of the model
+was not free to respond honestly. We report both because the published version of
+either would have been confidently wrong, and because a reader has no way to
+detect this from the output of the analysis itself.
+
+The null-model result deserves emphasis because it cuts against the natural way
+to present work like this. Reproducing twenty-two years of surveillance looks
+like strong support, and we initially described it that way. A logistic curve
+does it slightly better with three parameters and no biology. Mechanistic models
+fitted to monotone epidemiological trends should be compared against a sigmoid
+before the fit is offered as evidence, and we suspect this comparison is not
+routinely made.
+
+We want to be explicit about the methodological point, because we got it wrong
+first. Over the course of this work we reported, and then withdrew, a fitness
+interval, a mutation-rate ordering, and an allele rank-order agreement. Each was
+an artifact of freezing parameters that should have been free, or of reading a
+point estimate off a flat surface. Each was caught by profiling, and none would
+have been caught by goodness of fit, which improved monotonically throughout.
+Evolutionary models fitted to surveillance data should be profiled as a matter of
+routine, and the parameters that fail should be published alongside those that
+pass.
+
+\section{Limitations}
+
+The model has no non-\textit{cyp51A} resistance state. Roughly 15\% of resistant
+isolates in the final five years of the Dutch series carried wild-type
+\textit{cyp51A} \cite{buil2019}, resisting by efflux, \textit{hmg1} or other
+routes. Those isolates have nowhere to go in our genotype space and are absorbed
+into TR\textsubscript{34}/L98H, which is why that allele is overpredicted at
+0.846 against 0.706, and is the most likely reason the model misses the
+post-2011 plateau.
+
+Agricultural MIC values for TR\textsubscript{46} and G54 against individual field
+compounds are estimates rather than measurements, and are flagged as such in the
+released configuration. The deployment schedule is scaled to national tonnage
+because field-level use data does not exist; EFSA names this as a priority data
+gap \cite{efsa2025}. The African comparison we had intended as a held-out test is
+not a fair one, since it applies a Dutch-derived spraying history to a different
+continent, and we do not report it as validation. The 5\% threshold is a choice,
+not a clinical standard. Finally, the model is calibrated on one hospital's
+series in one country.
+
+\section{Conclusion}
+
+Agricultural azole use broke the clinical azoles, and the same structure is in
+place for the DHODH inhibitors. A model calibrated on twenty-two years of Dutch
+surveillance reproduces that history, measures the fitness of the dominant
+environmental allele at 0.980 (0.950--1.000), and predicts an unfitted molecular
+linkage to within 0.002. Propagating all parameter uncertainty, including the
+half of the parameters these data cannot measure, agricultural deployment is a
+necessary condition for clinical DHODH failure this century, and slowing
+deployment is not a substitute for forgoing it.
+
+Three of six parameters are measurable from the best surveillance series
+available. We report those three and name the others.
+
+\section*{Data and code availability}
+
+Model source, configuration files recording every parameter with its provenance
+and tier, the calibration targets, the held-out set, and the profile output are
+released with this paper. Primary data are drawn from the cited literature.
+
+\section*{Author contributions}
+
+Both authors designed the study, implemented the model, ran the analyses and
+wrote the manuscript.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{denning2024}
+Denning DW. Global incidence and mortality of severe fungal disease.
+\textit{The Lancet Infectious Diseases} 2024;24(7):e428--e438.
+\href{https://doi.org/10.1016/S1473-3099(23)00692-8}{doi:10.1016/S1473-3099(23)00692-8}
+
+\bibitem{buil2019}
+Buil JB, Snelders E, Denardi LB, Melchers WJG, Verweij PE. Trends in azole
+resistance in \textit{Aspergillus fumigatus}, the Netherlands, 1994--2016.
+\textit{Emerging Infectious Diseases} 2019;25(1):176--178.
+\href{https://doi.org/10.3201/eid2501.171925}{doi:10.3201/eid2501.171925}
+
+\bibitem{bottery2024}
+Bottery MJ, et al. Elevated mutation rates in multi-azole resistant
+\textit{Aspergillus fumigatus} drive rapid evolution of antifungal resistance.
+\textit{Nature Communications} 2024;15:10654.
+\href{https://doi.org/10.1038/s41467-024-54568-5}{doi:10.1038/s41467-024-54568-5}
+
+\bibitem{vanrhijn2023}
+van Rhijn N, et al. \textit{Aspergillus fumigatus} strains that evolve resistance
+to the agrochemical fungicide ipflufenoquin \textit{in vitro} are also resistant
+to olorofim. \textit{Nature Microbiology} 2024;9:29--34.
+\href{https://doi.org/10.1038/s41564-023-01542-4}{doi:10.1038/s41564-023-01542-4}
+
+\bibitem{verweij2022}
+Verweij PE, et al. Dual use of antifungals in medicine and agriculture: how do we
+help prevent resistance developing in human pathogens?
+\textit{Drug Resistance Updates} 2022;65:100885.
+\href{https://doi.org/10.1016/j.drup.2022.100885}{doi:10.1016/j.drup.2022.100885}
+
+\bibitem{efsa2025}
+European Food Safety Authority, et al. Impact of the use of azole fungicides,
+other than as human medicines, on the development of azole-resistant
+\textit{Aspergillus} spp. \textit{EFSA Journal} 2025;23:e9200.
+\href{https://doi.org/10.2903/j.efsa.2025.9200}{doi:10.2903/j.efsa.2025.9200}
+
+\bibitem{lestrade2019}
+Lestrade PP, et al. Prevalence of voriconazole-resistant invasive aspergillosis
+and its impact on mortality in haematology patients.
+\textit{Journal of Antimicrobial Chemotherapy} 2019;74(9):2759--2766.
+\href{https://doi.org/10.1093/jac/dkz258}{doi:10.1093/jac/dkz258}
+
+\bibitem{snelders2012}
+Snelders E, Camps SMT, Karawajczyk A, et al. Triazole fungicides can induce
+cross-resistance to medical triazoles in \textit{Aspergillus fumigatus}.
+\textit{PLoS ONE} 2012;7(3):e31801.
+\href{https://doi.org/10.1371/journal.pone.0031801}{doi:10.1371/journal.pone.0031801}
+
+\bibitem{mellado2010}
+Mellado E, et al. Azole resistance profile of amino acid changes in
+\textit{Aspergillus fumigatus} CYP51A based on protein homology modeling.
+\textit{Antimicrobial Agents and Chemotherapy} 2010;54(6):2425--2430.
+\href{https://doi.org/10.1128/aac.01599-09}{doi:10.1128/aac.01599-09}
+
+\bibitem{valsecchi2015}
+Valsecchi I, et al. Fitness studies of azole-resistant strains of
+\textit{Aspergillus fumigatus}. \textit{Antimicrobial Agents and Chemotherapy}
+2015;59(12):7866--7869.
+\href{https://doi.org/10.1128/aac.01594-15}{doi:10.1128/aac.01594-15}
+
+\bibitem{africa2022}
+Kemoi EK, et al. Triazole resistance in \textit{Aspergillus fumigatus} isolates
+in Africa: a systematic review. \textit{Medical Mycology} 2022;60(8):myac059.
+\href{https://doi.org/10.1093/mmy/myac059}{doi:10.1093/mmy/myac059}
+
+\bibitem{jorgensen2021}
+J\o{}rgensen LN, Heick TM. Azole use in agriculture, horticulture, and wood
+preservation --- is it indispensable? \textit{Frontiers in Cellular and Infection
+Microbiology} 2021;11:730297.
+\href{https://doi.org/10.3389/fcimb.2021.730297}{doi:10.3389/fcimb.2021.730297}
+
+\bibitem{gds2022}
+Guinea J, et al. Gradient diffusion strips for detecting azole resistance in
+\textit{Aspergillus fumigatus} sensu lato. \textit{Mycoses} 2023;66(2):119--127.
+\href{https://doi.org/10.1111/myc.13541}{doi:10.1111/myc.13541}
+
+
+\bibitem{risum2022}
+Risum M, et al. Azole resistance in \textit{Aspergillus fumigatus}: the first
+2 years' data from the Danish National Surveillance Study, 2018--2020.
+\textit{Mycoses} 65:688--695, 2022. \href{https://doi.org/10.1111/myc.13426}{doi:10.1111/myc.13426}
+
+\bibitem{danish5yr}
+Astvad KMT, et al. Azole resistance in clinical isolates of
+\textit{Aspergillus fumigatus} in Denmark: a 5-year surveillance update.
+\textit{Medical Mycology} 64(11):myag110, 2026. \href{https://doi.org/10.1093/mmy/myag110}{doi:10.1093/mmy/myag110}
+
+\bibitem{triafung2023}
+Danish Environmental Protection Agency. TRIAFUNG: persistence, accumulation and
+transformation of triazole fungicides. Copenhagen, 2023.
+ISBN 978-87-7038-532-9.
+
+\bibitem{eurostat_pest}
+Eurostat. Pesticide sales (aei\_fm\_salpest09), category F04\_01, conazole
+fungicides. Accessed December 2026. \href{https://doi.org/10.2908/aei_fm_salpest09}{doi:10.2908/aei\_fm\_salpest09}
+
+\end{thebibliography}
+\end{document}

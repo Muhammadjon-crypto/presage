@@ -1,0 +1,9 @@
+# Not fitted. Used only to check the model after the Netherlands trajectory is fit.
+# Different country, different deployment history, so this is a real held-out test.
+quantity,value,source
+environmental_prevalence_africa,0.171,"Med Mycol 2022 systematic review, 66/387 environmental isolates"
+clinical_prevalence_africa,0.013,"same review, 5/387 clinical isolates"
+allele_share_tr34_africa,0.423,"30/71 resistant isolates"
+allele_share_g54_africa,0.183,"13/71"
+allele_share_tr46_africa,0.113,"8/71"
+msh6_linkage,0.965,"Bottery 2024, 83/86 TR34/L98H genotypes carry msh6-G233A"

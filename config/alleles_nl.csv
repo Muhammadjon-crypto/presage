@@ -1,0 +1,18 @@
+# Allele composition among the 109 azole-resistant patients, Radboud UMC
+# 1994-2016 (Buil et al 2019). Shares are of resistant patients, not of all
+# patients.
+#
+# TR46 is counted directly: 2 patients in 2010, 1 in 2011, 1 in 2012 and 2 more
+# across 2013-2016, so 6 of 109.
+#
+# The point-mutation share is derived, not counted, which is why its weight is
+# lower. 109 - 77 TR34 - 6 TR46 leaves 26 resistant patients on other mechanisms.
+# The paper notes that in the last five years roughly 15% of resistant isolates
+# carried a wild-type cyp51A, meaning resistance by a route this model does not
+# represent at all (efflux, hmg1 and so on). Taking that off the 23.9% "others"
+# leaves something near 9% for G54 and M172V combined. Treat as indicative.
+allele_group,share,weight,note
+tr34,0.706,1.0,"77 of 109 resistant patients, counted"
+tr46,0.055,1.0,"6 of 109, counted by year"
+point_mutations,0.09,0.4,"G54 plus M172V, derived by subtracting the non-cyp51A fraction from the others bucket"
+noncyp,0.15,1.0,"wild-type cyp51A among recent resistant isolates (Buil 2019); Denmark independently 19.7 pct"

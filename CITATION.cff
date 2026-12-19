@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below."
+title: "PRESAGE: predicting clinical antifungal resistance from agricultural azole deployment"
+abstract: >-
+  A two-patch mutation-selection model of cyp51A-mediated azole resistance in
+  Aspergillus fumigatus, calibrated jointly against Dutch and Danish national
+  surveillance, used to ask whether agricultural deployment of a DHODH
+  fungicide would erode the clinical DHODH antifungal that shares its target.
+type: software
+authors:
+  - family-names: Tursunbadalov
+    given-names: Muhammadjon
+    email: yaiuftuto@gmail.com
+    affiliation: "School of Science and Technology, Houston, Texas, USA"
+  - family-names: Tursunbadalov
+    given-names: Mustafojon
+    email: yunmt123@gmail.com
+    affiliation: "School of Science and Technology, Houston, Texas, USA"
+license: MIT
+keywords:
+  - antimicrobial resistance
+  - Aspergillus fumigatus
+  - azole resistance
+  - One Health
+  - identifiability
+  - mathematical epidemiology

@@ -1,0 +1,12 @@
+*.o
+afp
+run_dk/
+run_scan/
+*.csv.bak
+__pycache__/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

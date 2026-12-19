@@ -1,0 +1,11 @@
+# Fold resistance relative to wild type, by cyp51A allele and compound.
+# Clinical columns are read off published MIC profiles; agricultural columns come
+# from the cross-resistance work. Values marked est in provenance are judgement
+# calls where the allele has not been profiled against that compound.
+allele,itraconazole,voriconazole,posaconazole,isavuconazole,tebuconazole,propiconazole,epoxiconazole,difenoconazole,bromuconazole,provenance
+WT,1,1,1,1,1,1,1,1,1,reference
+TR34/L98H,32,8,8,8,16,16,16,16,16,"ITC >=16 and pan-triazole resistant; cross-resistant to all five DMIs (Snelders 2012)"
+TR46/Y121F/T289A,4,32,2,32,4,16,4,4,4,"VRC and ISA >16; ITC variable 76 pct above cutoff; POS 0.13-2. Propiconazole link from Ohio environmental survey; other DMI values est"
+G54,32,1,32,1,4,4,4,4,4,"ITC and POS >16 with VRC susceptible, repeatedly reported. DMI values est"
+M172V,8,4,2,2,2,2,2,2,2,"weak multi-azole, all est"
+non-cyp51A,8,4,8,4,4,4,4,4,4,"wild-type cyp51A; hmg1 and cdr1B efflux give moderate pan-azole resistance, below TR34/L98H. Clinical columns from reported hmg1 MIC elevations; agricultural columns est"

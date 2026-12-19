@@ -1,0 +1,15 @@
+# Azole resistance in clinical A. fumigatus, Radboud UMC Nijmegen, 1994-2016.
+# Buil et al, Emerg Infect Dis 2019;25(1):176-178. 4268 isolates, 2051 patients,
+# 109 resistant patients (5.3% overall).
+#
+# kind=period  -> model prevalence averaged over [y0,y1] should match value
+# kind=point   -> model prevalence in year y0 should match value
+# The 1997 zero matters as much as the rises: over 650 isolates from 1994-2000
+# carried no resistance at all, so the curve has a documented flat start.
+kind,y0,y1,value,weight,note
+point,1997,1997,0.0005,1.0,"0% patient-adjusted; coded as a small floor because the score works in log space"
+period,1996,2001,0.0079,1.0,"5-year patient-adjusted proportion"
+period,2002,2006,0.0425,1.0,"significant rise from the previous period"
+period,2007,2011,0.0717,1.0,"significant rise again"
+period,2012,2016,0.0704,1.0,"plateau: stopped rising after 2011"
+point,2016,2016,0.0950,1.0,"patient-adjusted proportion in the final year"
