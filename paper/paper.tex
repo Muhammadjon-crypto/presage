@@ -21,6 +21,7 @@ resistance spillover in \textit{Aspergillus fumigatus}}
 \affil[1]{School of Science and Technology, Houston, Texas, USA}
 \date{\today}
 
+\usepackage{url}
 \begin{document}
 \maketitle
 
@@ -41,7 +42,7 @@ enzyme \cite{vanrhijn2023}. Five European agencies have recommended assessing
 cross-resistance potential before approving such fungicides \cite{efsa2025}. No
 quantitative method exists to perform that assessment.
 
-We built one: a two-patch mutation--selection chain over twenty genotypes
+We built one, PRESAGE: a two-patch mutation--selection chain over twenty-four genotypes
 (\textit{cyp51A} $\times$ \textit{msh6} $\times$ DHODH), with resistance
 phenotypes entering through measured MICs against each of nine compounds, and a
 separate rare-event layer for first establishment, because a deterministic
@@ -603,6 +604,7 @@ routine, and the parameters that fail should be published alongside those that
 pass.
 
 \section{Limitations}
+\label{sec:limits}
 
 The model has no non-\textit{cyp51A} resistance state. Roughly 15\% of resistant
 isolates in the final five years of the Dutch series carried wild-type
@@ -638,9 +640,20 @@ available. We report those three and name the others.
 
 \section*{Data and code availability}
 
-Model source, configuration files recording every parameter with its provenance
-and tier, the calibration targets, the held-out set, and the profile output are
-released with this paper. Primary data are drawn from the cited literature.
+Everything needed to reproduce this paper is at
+\url{https://github.com/Muhammadjon-crypto/presage}, released under the MIT
+licence and archived at Zenodo (DOI: to be inserted on acceptance). That
+includes the model source, the configuration files recording every parameter
+with its provenance and tier, both countries' deployment schedules, the
+calibration targets, the held-out set, the fitted parameter vectors, and the
+scripts that run the calibration, the cross-country transfer, the profile
+likelihoods, the ensemble and the figures. The analysis scripts drive the
+compiled model rather than reimplementing it, so the numbers in this paper and
+the numbers the repository produces cannot diverge.
+
+The repository's README lists what the model is known to get wrong, in the same
+terms as Section~\ref{sec:limits} of this paper. Primary data are drawn from the
+cited literature; no new measurements were made.
 
 \section*{Author contributions}
 
