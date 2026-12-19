@@ -221,6 +221,7 @@ bool load_mic_matrix(const char* path, Params& p) {
     p.msh6_init = env_or("AFP_MSH6INIT", p.msh6_init);
     p.hill      = env_or("AFP_HILL",     p.hill);
     p.generations_per_year = (int)env_or("AFP_GENS", p.generations_per_year);
+    p.mic_dhodh_mut = env_or("AFP_MICDHODH", p.mic_dhodh_mut);
     double scale = env_or("AFP_MICSCALE", 1.0);
     if (scale != 1.0)
         for (int a = 1; a < N_CYP; ++a)

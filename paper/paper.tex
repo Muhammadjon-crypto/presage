@@ -12,9 +12,8 @@
 \captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false}
 \setlength{\parskip}{0.35em}
 
-\title{\bfseries Agricultural deployment decides whether the next antifungal\\
-survives: a calibrated, identifiability-tested model of\\
-resistance spillover in \textit{Aspergillus fumigatus}}
+\title{\bfseries Agricultural DHODH fungicide deployment and the durability of olorofim:\\
+a two-country model of resistance spillover in \textit{Aspergillus fumigatus}}
 
 \author[1]{Muhammadjon Tursunbadalov\thanks{\texttt{yaiuftuto@gmail.com}}}
 \author[1]{Mustafojon Tursunbadalov\thanks{\texttt{yunmt123@gmail.com}}}
@@ -359,6 +358,44 @@ Denmark against 5.4--6.1\% observed, an undershoot of about a quarter. The cost 
 curve cannot reproduce in principle: a logistic fitted to Dutch surveillance
 makes no Danish prediction of any kind.
 
+\paragraph{Why two countries and not ten.} We looked for more and the
+constraint is not the model, it is that national surveillance programmes do not
+measure the same thing. The SCARE network has the right design, one protocol
+across 22 centres in 19 countries over 2009--2011, but its per-centre
+denominators appear only in a figure \cite{scare2015}. Germany at first looked
+like an ideal third point: conazole sales per arable hectare run at 0.94 of the
+Dutch level, so near-Dutch resistance should follow. Reported resistance is
+1.2\%, a ninth of the Dutch figure. That number is 14 of 1{,}124 isolates, and
+those 1{,}124 are 6.3\% of the 17{,}853 \textit{A. fumigatus} isolates in the
+system, scored on \emph{voriconazole} \cite{laer2026}. TR\textsubscript{34}/L98H
+is defined by high itraconazole resistance and sits near the breakpoint on
+voriconazole; the Dutch figure comes from itraconazole-based screening of
+everything. The two countries are not measuring the same quantity.
+
+We are aware that a methodological explanation for an inconvenient number is
+how models get rescued rather than tested, so we checked it against an
+independent German pipeline. Composition among resistant isolates agrees across
+all three countries where prevalence does not: TR\textsubscript{34}/L98H at
+70.6\% (Netherlands), 59\% (Denmark) and 62.6\% (Germany), and wild-type
+\textit{cyp51A} at 15\%, 19.7\% and 11\% \cite{buil2019,risum2022,laer2026}. A
+country with genuinely one-ninth the environmental selection should not have a
+normal environmental genotype distribution. Germany's is normal, and its own
+authors attribute 83\% of resistant isolates to environmentally driven
+mutations.
+
+The same composition signal is what disqualified the United Kingdom. Manchester
+has the long year-by-year series we wanted, but SCARE found 13 resistant UK
+isolates carrying \emph{zero} TR\textsubscript{34}/L98H, against 5 of 5 in
+Italy, 7 of 8 in Belgium and 7 of 7 of tandem-repeat type in the Netherlands
+\cite{scare2015}. Zero of thirteen is the signature of resistance acquired under
+therapy, which this model does not represent.
+
+So the Netherlands and Denmark are not a convenience sample of two. They are
+the pair with comparable national itraconazole-based screening, and a third
+country costs more in detection-method confounding than it buys in signal. We
+take the agreement in composition across three countries as support for the
+mechanism and decline to treat their prevalences as comparable.
+
 \paragraph{The diagnosis we first reached was wrong.} Varying the Hill
 coefficient alone, with the other parameters frozen, the predicted
 Denmark/Netherlands ratio is 0.820 at $n=1$, 0.008 at $n=2$ and 0.003 at $n=4$,
@@ -552,6 +589,17 @@ MICs doubled                    & 1.001 & 0.963 & never & 2043 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+One further fixed quantity was checked against measurement rather than varied
+blind. The fold-resistance of the DHODH mutant was set at 32 by assumption.
+Wild-type olorofim MICs run 0.016--0.063 mg/L across seven parent strains while
+every G119 mutant exceeded 8 mg/L, so the true value is at least 130-fold and
+probably 250--500 \cite{buil2022}. Substituting it changes nothing: the model
+saturates near 8-fold, above which the mutant already survives peak modelled
+exposure intact, and the crossing year is 2044 at both 32 and 258. The value of
+the measurement is not a correction but an exclusion, since below roughly
+8-fold this parameter does move the forecast and the data place it far outside
+that range. We have adopted 258 as the default.
 
 The central claim is unaffected: with no agricultural DHODH deployment,
 resistance fails to reach 5\% this century in all eleven settings. The predicted
@@ -756,6 +804,32 @@ ISBN 978-87-7038-532-9.
 \bibitem{eurostat_pest}
 Eurostat. Pesticide sales (aei\_fm\_salpest09), category F04\_01, conazole
 fungicides. Accessed December 2026. \href{https://doi.org/10.2908/aei_fm_salpest09}{doi:10.2908/aei\_fm\_salpest09}
+
+
+\bibitem{scare2015}
+van der Linden JWM, Arendrup MC, Warris A, et al. Prospective multicenter
+international surveillance of azole resistance in \textit{Aspergillus
+fumigatus}. \textit{Emerging Infectious Diseases} 21(6):1041--1044, 2015.
+\href{https://doi.org/10.3201/eid2106.140717}{doi:10.3201/eid2106.140717}
+
+\bibitem{laer2026}
+Laer M, et al. Azole resistance in \textit{Aspergillus fumigatus} infections
+remains low in Germany and is mainly related to environmental resistance
+mutations. \textit{Mycoses}, 2026.
+\href{https://doi.org/10.1111/myc.70251}{doi:10.1111/myc.70251}
+
+\bibitem{buil2022}
+Buil JB, et al. Resistance profiling of \textit{Aspergillus fumigatus} to
+olorofim indicates absence of intrinsic resistance and unveils the molecular
+mechanisms of acquired olorofim resistance. \textit{Emerging Microbes \&
+Infections} 11(1):703--714, 2022.
+\href{https://doi.org/10.1080/22221751.2022.2034485}{doi:10.1080/22221751.2022.2034485}
+
+\bibitem{vancurova2023}
+van Rhijn N, et al. \textit{Aspergillus fumigatus} strains that evolve
+resistance to the agrochemical fungicide ipflufenoquin in vitro are also
+resistant to olorofim. \textit{Nature Microbiology} 9:29--34, 2023.
+\href{https://doi.org/10.1038/s41564-023-01542-4}{doi:10.1038/s41564-023-01542-4}
 
 \end{thebibliography}
 \end{document}

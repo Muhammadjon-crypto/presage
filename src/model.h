@@ -82,8 +82,17 @@ struct Params {
     std::array<std::array<double, N_COMPOUND>, N_CYP> mic{};
     double hill = 2.0;
 
+    // Exposure is in units of the wild-type MIC, so mic_dhodh_wt is 1 by
+    // definition. The mutant value was a guess of 32 until we checked it
+    // against Buil 2022: wild-type olorofim MICs run 0.016-0.063 mg/L across
+    // seven parent strains, while every G119 mutant came in at >8 mg/L, so the
+    // true fold-resistance is at least 130x and probably 250-500x. Raising the
+    // value from 32 to 258 changes nothing, because the model saturates near
+    // 8x: above that the mutant already survives peak exposure essentially
+    // intact. The measurement's value is in ruling out the regime below 8x,
+    // which is the only one where this parameter moves the forecast.
     double mic_dhodh_wt = 1.0;
-    double mic_dhodh_mut = 32.0;
+    double mic_dhodh_mut = 258.0;
 
     // Spatial structure. Without this the model drives resistance to fixation,
     // which is what version one did: uniform exposure over the whole reservoir
