@@ -16,6 +16,8 @@ authors:
     given-names: Mustafojon
     email: yunmt123@gmail.com
     affiliation: "School of Science and Technology, Houston, Texas, USA"
+doi: 10.5281/zenodo.25432866
+version: v1.0.0
 license: MIT
 keywords:
   - antimicrobial resistance

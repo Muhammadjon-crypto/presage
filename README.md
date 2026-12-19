@@ -1,5 +1,7 @@
 # PRESAGE
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25432866.svg)](https://doi.org/10.5281/zenodo.25432866)
+
 **Predicting RESistance from AGricultural Exposure.**
 
 Agricultural azole fungicides and clinical triazole antifungals attack the same
@@ -89,4 +91,5 @@ are in the manuscript.
 
 ## Citation
 
-See `CITATION.cff`.
+Archived at Zenodo: [10.5281/zenodo.25432866](https://doi.org/10.5281/zenodo.25432866).
+See `CITATION.cff` for the full entry.
