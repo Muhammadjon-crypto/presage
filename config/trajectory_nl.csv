@@ -11,5 +11,5 @@ point,1997,1997,0.0005,1.0,"0% patient-adjusted; coded as a small floor because 
 period,1996,2001,0.0079,1.0,"5-year patient-adjusted proportion"
 period,2002,2006,0.0425,1.0,"significant rise from the previous period"
 period,2007,2011,0.0717,1.0,"significant rise again"
-period,2012,2016,0.0704,1.0,"plateau: stopped rising after 2011"
+period,2012,2016,0.0704,1.0,"not significantly different from the previous window; our earlier note calling this a plateau was wrong"
 point,2016,2016,0.0950,1.0,"patient-adjusted proportion in the final year"

@@ -48,7 +48,7 @@ separate rare-event layer for first establishment, because a deterministic
 replicator has no waiting phase and so cannot represent the appearance of a new
 allele at all.
 
-Calibrated against twenty-two years of Dutch surveillance, the model reproduces
+Calibrated against twenty-two years of Dutch single-centre surveillance, the model reproduces
 the documented absence of resistance through the 1990s, its onset around 1999,
 and both subsequent rises. That agreement is not itself evidence: a
 three-parameter logistic curve fits the same trajectory slightly better, and on
@@ -213,29 +213,50 @@ a likelihood surface.
 \section{Results}
 
 \subsection{The trajectory is consistent with the model, and is not evidence for it}
+\label{sec:fit}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.74\textwidth]{figures/fig1_calibration.png}
-\caption{\textbf{Calibration against Dutch surveillance.}
-(a) Patient-adjusted resistance. Black bars are published five-year windows
-drawn across their reporting periods, open circles single years, the blue line
-the model. The shaded band marks when the five agricultural DMIs were
-authorised. The model reproduces the flat 1990s, the onset around 1999 and both
-rises, but continues climbing where the data flattened and diverges sharply once
-the data end. (b) Allele composition among resistant isolates in 2016. Adding a
-sixth state at the \textit{cyp51A} slot brings TR\textsubscript{34}/L98H from
-84.6\% down to 72.1\% against 70.6\% observed, because isolates with wild-type
-\textit{cyp51A} were previously being forced into it. Surveillance data from
-\cite{buil2019}.}
+\caption{\textbf{Calibration, and a dataset that was not fitted.}
+(a) Patient-adjusted resistance. Black bars are the five-year windows from a
+single tertiary reference centre, drawn across their reporting periods, with
+open circles for single years; these are the calibration targets. The red bar is
+an independent programme covering 4{,}496 patients across five Dutch university
+medical centres, which we did not fit \cite{lestrade2020}. The model gives
+9.74\% against the 11\% observed there. Past 2018 it has nothing to check it
+against and accelerates: 20.6\% by 2020. An earlier version of this figure
+annotated a plateau after 2011; see Section~\ref{sec:fit} for why that was
+withdrawn. (b) Allele composition among resistant isolates in 2016. The sixth
+state at the \textit{cyp51A} slot brings TR\textsubscript{34}/L98H from 84.6\%
+to 72.1\% against 70.6\% observed. Calibration data from \cite{buil2019}.}
 \label{fig:traj}
 \end{figure}
 
 Figure~\ref{fig:traj}a shows the fit. The model reproduces the documented absence
 of resistance through the 1990s, onset around 1999, and both statistically
-significant rises. It does not reproduce the plateau after 2011: the model gives
-7.73\% for 2012--2016 against an observed 7.04\%, and 7.89\% against 9.5\% in
-2016.
+significant rises.
+
+An earlier version of this paper reported that the model fails to reproduce a
+plateau after 2011. We withdraw that. The claim came from reading the shape of
+the fitted curve rather than its residuals, and the residuals do not support it:
+$-9.8\%$ at the 1997 point, $+26.4\%$ for 1996--2001, $-11.3\%$ for 2002--2006,
+$-29.0\%$ for 2007--2011, $+9.2\%$ for 2012--2016 and $+4.7\%$ at the 2016
+point. The signs alternate, the two windows that supposedly define the plateau
+are fitted to within 9\%, and the largest single error is an undershoot in the
+middle of the series, not an overshoot at its end.
+
+Nor is the plateau established in the source data. The two windows differ by
+0.13 percentage points, 7.17\% against 7.04\%. Buil et al.\ screened 2{,}051
+patients across twenty-three years and found 109 resistant, so a five-year
+window holds a few hundred patients; at $n = 500$ the 95\% confidence interval
+on either proportion is about $\pm 2.3$ percentage points, some seventeen times
+the difference between them. The source paper itself describes a sequence of
+increases and never uses the word. The plateau was ours, and we spent two
+hypotheses trying to explain something that was not there. We record this
+because it is the same failure mode as the two in Section~\ref{sec:method}:
+a conclusion drawn from a convenient summary rather than from the quantity that
+actually bears on it.
 
 We tested this agreement rather than reporting it, and it does not survive two
 checks.
@@ -261,6 +282,18 @@ The delay visible in Figure~\ref{fig:traj} between fungicide authorisation and
 clinical resistance remains the motivating phenomenon. The five cross-resistant
 DMIs were authorised between 1990 and 1996 \cite{snelders2012}; the first
 resistant clinical isolate appeared in 2000 \cite{buil2019}.
+
+\paragraph{An independent national dataset, never fitted.} The calibration
+series comes from a single tertiary reference hospital. A separate programme
+screened 4{,}496 culture-positive patients across five Dutch university medical
+centres during 2013--2018 and found 508 resistant, 11\% \cite{lestrade2020}. We
+did not fit it. The model gives 9.74\% for that window, an undershoot of 11.5\%.
+This is the one Dutch result that is out-of-sample in the same sense the Danish
+test is, and it is the reason we no longer describe the model as diverging once
+the calibration data end. It tracks an independent national dataset two years
+past that boundary. It does run away later: 20.6\% by 2020 and 39.9\% by 2024,
+with nothing to check it against. The failure is not that the model misses a
+plateau, it is that its post-2018 behaviour is unconstrained.
 
 \subsection{TR\textsubscript{34}/L98H carries no meaningful fitness cost}
 
@@ -391,8 +424,18 @@ Italy, 7 of 8 in Belgium and 7 of 7 of tandem-repeat type in the Netherlands
 therapy, which this model does not represent.
 
 So the Netherlands and Denmark are not a convenience sample of two. They are
-the pair with comparable national itraconazole-based screening, and a third
-country costs more in detection-method confounding than it buys in signal. We
+the pair with comparable itraconazole-based screening, and a third country costs
+more in detection-method confounding than it buys in signal.
+
+One asymmetry deserves stating rather than hoping it passes. The Dutch
+calibration series is from a single tertiary reference hospital, and we excluded
+Manchester for being exactly that. The difference is not the setting, it is what
+the isolates carry. Resistance at the Dutch centre is 70.6\%
+TR\textsubscript{34}/L98H, the environmental signature; at Manchester it was 0
+of 13 \cite{scare2015}. A referral centre in a country with environmental
+selection records that selection; a referral centre whose resistance arises
+under therapy records something this model does not represent. Composition, not
+institution type, is what qualifies a dataset here. We
 take the agreement in composition across three countries as support for the
 mechanism and decline to treat their prevalences as comparable.
 
@@ -608,6 +651,7 @@ estimate ranges over 0.914--1.008 and the \textit{msh6} prediction over
 0.880--0.979, both reported above as the honest intervals.
 
 \section{Discussion}
+\label{sec:method}
 
 The policy conclusion does not require resolving what the model cannot measure.
 That is the useful property here. A regulator deciding on ipflufenoquin does not
@@ -658,9 +702,10 @@ The model has no non-\textit{cyp51A} resistance state. Roughly 15\% of resistant
 isolates in the final five years of the Dutch series carried wild-type
 \textit{cyp51A} \cite{buil2019}, resisting by efflux, \textit{hmg1} or other
 routes. Those isolates have nowhere to go in our genotype space and are absorbed
-into TR\textsubscript{34}/L98H, which is why that allele is overpredicted at
-0.846 against 0.706, and is the most likely reason the model misses the
-post-2011 plateau.
+into TR\textsubscript{34}/L98H, which is why that allele was overpredicted at
+0.846 against 0.706 in the five-state version. Adding the sixth state corrects
+the composition. It does not change the trajectory, and we no longer claim it
+should: there is no plateau to miss.
 
 Agricultural MIC values for TR\textsubscript{46} and G54 against individual field
 compounds are estimates rather than measurements, and are flagged as such in the
@@ -832,6 +877,14 @@ van Rhijn N, et al. \textit{Aspergillus fumigatus} strains that evolve
 resistance to the agrochemical fungicide ipflufenoquin in vitro are also
 resistant to olorofim. \textit{Nature Microbiology} 9:29--34, 2023.
 \href{https://doi.org/10.1038/s41564-023-01542-4}{doi:10.1038/s41564-023-01542-4}
+
+
+\bibitem{lestrade2020}
+Lestrade PPA, Buil JB, van der Beek MT, et al. Paradoxal trends in
+azole-resistant \textit{Aspergillus fumigatus} in a national multicenter
+surveillance program, the Netherlands, 2013--2018. \textit{Emerging Infectious
+Diseases} 26(7):1447--1455, 2020.
+\href{https://doi.org/10.3201/eid2607.200088}{doi:10.3201/eid2607.200088}
 
 \end{thebibliography}
 \end{document}
